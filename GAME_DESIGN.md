@@ -4,6 +4,33 @@ A complete guide to designing, building and deploying the game: rules, tech stac
 
 ---
 
+## Implementation status
+
+This document is the original design spec and still describes the core rules and
+architecture accurately. For how the shipped build actually looks (setup, configuration,
+scripts, structure, and deployment), the [README](README.md) is the source of truth.
+
+What the current build adds on top of the original spec:
+
+- **Second mode:** Questions (everyone answers prompts; the imposter got a different one).
+- **Extra roles:** Jester (wins if voted out) and Detective (one peek), both optional.
+- **Offline pass-and-play** at `/local` for a single shared device, and **bots** that
+  fill short rooms at three skill levels for solo play.
+- **Accounts and progression** via Supabase: stats, levels, achievements, cosmetics,
+  friends, and a leaderboard (all optional; the game runs in memory without them).
+- **Database-backed content** (word and question packs) with the JSON files as a
+  fallback, plus **AI content** generated via the Gemini API.
+- **Restart survival:** live rooms are snapshotted to the database and restored on boot.
+- **PWA** install with a full icon set.
+- **Deployed on Render** (not Railway): https://choddobeshi.onrender.com. The hosting
+  requirements are unchanged - a single long-lived Node process, one instance.
+- Default round limit is **6** (host-configurable), not 5.
+
+Code skeletons below are illustrative of the design and may differ in detail from the
+current source under `src/`.
+
+---
+
 ## Table of Contents
 
 1. [Game Overview](#1-game-overview)
@@ -115,7 +142,7 @@ Check these after every vote result and every Last Guess, in this order:
 
 ### 2.5 Speaking order
 
-- Random order each match(throughout the whole match this order is followed).
+- Random order each match(throughout the whole match this order is).
 - The **Chameleon never speaks first in Round 1** but they can be 2nd one to speak(they would have zero information, which is unfair).
 
 ### 2.6 Guess matching
@@ -307,7 +334,7 @@ export interface Settings {
   discussionSeconds: number;  // 60
   voteSeconds: number;        // 30
   guessSeconds: number;       // 30
-  maxRounds: number;          // 6 (6 to 10)
+  maxRounds: number;          // 5
   revealRoleOnEject: boolean; // true
   doppelgangers: number | "auto";
   chameleons: number | "auto";
@@ -880,7 +907,7 @@ The project runs unchanged anywhere that runs a long-lived Node process:
 |---|---|---|---|
 | **Render** (Web Service) | `npm install && npm run build` | `npm start` | Free tier sleeps after ~15 min idle; first load then takes 30 to 60 s. |
 | **Fly.io** | via `fly launch` (Dockerfile) | `npm start` | Pick one machine in one region. |
-| **Vercel** | — | — | **Does not work** for this setup: no long-lived server for Socket.IO. |
+| **Vercel** | - | - | **Does not work** for this setup: no long-lived server for Socket.IO. |
 
 ### Scaling note
 
@@ -980,7 +1007,7 @@ If a **Civilian** is voted out, they're simply out. Oops.
 |---|---|
 | 🟢 **Civilians** | Catch every Doppelganger and Chameleon, and none of them guess the word |
 | 🔴 **A caught impostor** | Guess the Civilians' word after being voted out |
-| 🟣 **Impostors** | Survive until they equal the Civilians in number, or survive all rounds (default 6) |
+| 🟣 **Impostors** | Survive until they equal the Civilians in number, or survive all 5 rounds |
 
 #### Tips
 
