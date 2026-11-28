@@ -1,0 +1,42 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Choddobeshi">
+  <defs><clipPath id="ic"><circle cx="200" cy="200" r="126"/></clipPath></defs>
+  <circle cx="200" cy="200" r="194" fill="#173f3b"/>
+  <circle cx="200" cy="200" r="194" fill="none" stroke="#0e2a27" stroke-width="10"/>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="#e9d6a8" stroke-width="3"/>
+  <circle cx="200" cy="200" r="150" fill="none" stroke="#e9d6a8" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <g fill="#e2a73e"><polygon points="42.0,189.0 44.8,197.2 53.0,200.0 44.8,202.8 42.0,211.0 39.2,202.8 31.0,200.0 39.2,197.2"/><polygon points="358.0,189.0 360.8,197.2 369.0,200.0 360.8,202.8 358.0,211.0 355.2,202.8 347.0,200.0 355.2,197.2"/><polygon points="200.0,33.0 202.8,41.2 211.0,44.0 202.8,46.8 200.0,55.0 197.2,46.8 189.0,44.0 197.2,41.2"/></g>
+  <circle cx="200" cy="200" r="128" fill="#eee0bd"/>
+  <g clip-path="url(#ic)" fill="#e4c67f" opacity="0.55">
+    <polygon points="200,200 328.0,200.0 323.6,233.1"/>
+    <polygon points="200,200 310.9,264.0 290.5,290.5"/>
+    <polygon points="200,200 264.0,310.9 233.1,323.6"/>
+    <polygon points="200,200 200.0,328.0 166.9,323.6"/>
+    <polygon points="200,200 136.0,310.9 109.5,290.5"/>
+    <polygon points="200,200 89.1,264.0 76.4,233.1"/>
+    <polygon points="200,200 72.0,200.0 76.4,166.9"/>
+    <polygon points="200,200 89.1,136.0 109.5,109.5"/>
+    <polygon points="200,200 136.0,89.1 166.9,76.4"/>
+    <polygon points="200,200 200.0,72.0 233.1,76.4"/>
+    <polygon points="200,200 264.0,89.1 290.5,109.5"/>
+    <polygon points="200,200 310.9,136.0 323.6,166.9"/>
+  </g>
+  <circle cx="200" cy="200" r="128" fill="none" stroke="#b5462f" stroke-width="7"/>
+  <circle cx="200" cy="200" r="120" fill="none" stroke="#173f3b" stroke-width="2"/>
+  <!-- mask (shifted up to make room for the name) -->
+  <g transform="translate(0,-26)">
+    <path fill="#b5462f" d="M122 188 C122 169 142 161 165 164 C180 166 192 173 200 173 C208 173 220 166 235 164 C258 161 278 169 278 188 C278 215 258 233 236 229 C218 226 210 217 200 217 C190 217 182 226 164 229 C142 233 122 215 122 188 Z"/>
+    <path fill="#b5462f" d="M118 184 L96 176 L120 192 Z"/>
+    <path fill="#b5462f" d="M282 184 L304 176 L280 192 Z"/>
+    <ellipse cx="168" cy="192" rx="15" ry="17" fill="#eee0bd"/>
+    <ellipse cx="232" cy="192" rx="15" ry="17" fill="#eee0bd"/>
+    <circle cx="168" cy="193" r="6" fill="#173f3b"/>
+    <ellipse cx="232" cy="192" rx="15" ry="17" fill="none" stroke="#e2a73e" stroke-width="4"/>
+    <circle cx="233" cy="191" r="6" fill="#e2a73e"/>
+  </g>
+  <!-- name ribbon INSIDE the badge -->
+  <path d="M60 252 L44 238 L44 286 L60 272 Z" fill="#8a2f1f"/>
+  <path d="M340 252 L356 238 L356 286 L340 272 Z" fill="#8a2f1f"/>
+  <polygon points="64,248 336,248 350,268 336,288 64,288 50,268" fill="#b5462f"/>
+  <polygon points="64,248 336,248 350,268 336,288 64,288 50,268" fill="none" stroke="#e9d6a8" stroke-width="2"/>
+  <text x="200" y="278" text-anchor="middle" font-family="Fredoka, 'Arial Black', 'Helvetica Neue', system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.5" fill="#f3e6c4">Ch<tspan fill="#e2a73e">odd</tspan>obeshi</text>
+</svg>
