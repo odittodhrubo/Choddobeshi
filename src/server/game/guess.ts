@@ -31,7 +31,7 @@ export function isCorrectGuess(
   if (!g) return false;
   const targets = [word, ...aliases].map(normalize);
   // Exact or alias, or a same-length single-letter typo (fat-finger).
-  // Length-changing near-words (place vs palace) are NOT auto-accepted —
+  // Length-changing near-words (place vs palace) are NOT auto-accepted -
   // the host's Accept button covers real typos/synonyms.
   return targets.some(
     (t) => g === t || (t.length > 4 && g.length === t.length && levenshtein(g, t) === 1),

@@ -12,6 +12,9 @@ export type Role =
 
 export type Team = "civilians" | "impostors" | "neutral";
 
+/** Bot difficulty. Harder bots give sharper clues and vote more accurately. */
+export type BotSkill = "easy" | "medium" | "hard";
+
 /** Which side a role plays for. The Jester is neutral. */
 export function teamOf(role?: Role): Team {
   if (role === "civilian" || role === "detective") return "civilians";
@@ -42,6 +45,8 @@ export interface Player {
   userId?: string | null; // server only: Supabase auth user id, if signed in
   frame?: string; // cosmetic avatar frame (validated server-side)
   color?: string; // cosmetic avatar colour (validated server-side)
+  isBot?: boolean; // server-driven player, so solo/short rooms can still play
+  skill?: BotSkill; // bot only
 }
 
 export interface Clue {
@@ -66,14 +71,14 @@ export interface VoteRecord {
 }
 
 export const ACHIEVEMENTS = [
-  { id: "first_game", label: "First Steps", desc: "Play your first game", icon: "🎮" },
-  { id: "veteran", label: "Veteran", desc: "Play 10 games", icon: "🎖️" },
-  { id: "winner", label: "On a Roll", desc: "Win 5 games", icon: "🏆" },
-  { id: "impostor", label: "Master of Disguise", desc: "Win 5 times as impostor", icon: "🎭" },
-  { id: "detective", label: "Sharp Eye", desc: "Win 10 times as civilian", icon: "🔍" },
-  { id: "guesser", label: "Mind Reader", desc: "Guess the secret word", icon: "🎯" },
-  { id: "century", label: "Centurion", desc: "Earn 100 points", icon: "💯" },
-  { id: "streak3", label: "Regular", desc: "Play 3 days in a row", icon: "🔥" },
+  { id: "first_game", label: "First Steps", desc: "Play your first game", icon: "" },
+  { id: "veteran", label: "Veteran", desc: "Play 10 games", icon: "" },
+  { id: "winner", label: "On a Roll", desc: "Win 5 games", icon: "" },
+  { id: "impostor", label: "Master of Disguise", desc: "Win 5 times as impostor", icon: "" },
+  { id: "detective", label: "Sharp Eye", desc: "Win 10 times as civilian", icon: "" },
+  { id: "guesser", label: "Mind Reader", desc: "Guess the secret word", icon: "" },
+  { id: "century", label: "Centurion", desc: "Earn 100 points", icon: "" },
+  { id: "streak3", label: "Regular", desc: "Play 3 days in a row", icon: "" },
 ] as const;
 
 export const WORD_PACKS: { id: string; name: string }[] = [
@@ -82,7 +87,7 @@ export const WORD_PACKS: { id: string; name: string }[] = [
   { id: "en-movies", name: "Movies & TV" },
   { id: "en-geography", name: "Geography" },
   { id: "bn-general", name: "বাংলা" },
-  { id: "ai", name: "AI ✨" },
+  { id: "ai", name: "AI" },
   { id: "custom", name: "Custom" },
 ];
 
@@ -172,7 +177,7 @@ export interface Room {
   lastEliminated: string | null;
   guesserId: string | null; // the caught impostor during LAST_GUESS
   winner: Winner | null;
-  usedPairs: number[]; // pack pair indices already played this session
+  usedPairs: string[]; // keys of pairs already played this session
   scores: Record<string, number>; // session leaderboard, by player id
   gamesPlayed: number;
   emergencyUsedBy: string[]; // player ids who used their meeting this game
@@ -200,6 +205,8 @@ export interface PublicPlayer {
   muted?: boolean;
   frame?: string;
   color?: string;
+  isBot?: boolean;
+  skill?: BotSkill;
 }
 
 export interface PlayerView {
@@ -223,6 +230,7 @@ export interface PlayerView {
     turnIndex: number;
     clues: Clue[];
     mode: GameMode;
+    packs: { id: string; name: string }[]; // word packs available right now
     answerRounds?: Record<string, string>[]; // finished answer rounds
     players: PublicPlayer[];
     lastEliminated: string | null;

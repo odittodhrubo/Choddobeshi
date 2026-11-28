@@ -90,7 +90,7 @@ export async function signInWithGoogle(): Promise<void> {
   if (await isGuest()) {
     const { error } = await sb.auth.linkIdentity({ provider: "google", options: opts });
     if (!error) return; // redirecting to Google, stats preserved
-    // Manual linking may be disabled — fall back to a fresh OAuth sign-in.
+    // Manual linking may be disabled - fall back to a fresh OAuth sign-in.
   }
   await sb.auth.signInWithOAuth({ provider: "google", options: opts });
 }

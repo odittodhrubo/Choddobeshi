@@ -18,9 +18,9 @@ export default function MuteToggle() {
       onClick={toggle}
       aria-label={muted ? "Unmute sounds" : "Mute sounds"}
       className="fixed right-3 top-3 z-30 grid h-10 w-10 place-items-center rounded-full border-2 border-line
-                 bg-panel/80 text-lg backdrop-blur transition hover:border-brand/60"
+                 bg-panel/80 text-xs font-bold backdrop-blur transition hover:border-brand/60"
     >
-      {muted ? "🔇" : "🔊"}
+      {muted ? "OFF" : "ON"}
     </button>
   );
 }

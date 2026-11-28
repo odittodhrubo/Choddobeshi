@@ -54,7 +54,7 @@ export default function Voting({ view, send, chat }: ChatScreenProps) {
       </div>
 
       {everyoneVoted && (
-        <p className="text-center text-sm text-warn">Everyone has voted — last chance to change your mind.</p>
+        <p className="text-center text-sm text-warn">Everyone has voted - last chance to change your mind.</p>
       )}
 
       <DetectivePanel view={view} send={send} />
@@ -95,7 +95,7 @@ export default function Voting({ view, send, chat }: ChatScreenProps) {
         disabled={!me.alive}
         className={`btn w-full border-2 ${pick === "skip" ? "border-warn bg-warn/20 text-warn" : "border-line bg-panel2 text-muted"}`}
       >
-        🙈 Skip vote
+        Skip vote
       </button>
 
       {me.alive ? (
@@ -114,7 +114,7 @@ export default function Voting({ view, send, chat }: ChatScreenProps) {
           )}
         </>
       ) : (
-        <p className="text-center text-sm text-muted">👻 Ghosts cannot vote.</p>
+        <p className="text-center text-sm text-muted">Ghosts cannot vote.</p>
       )}
 
       <ChatBox chat={chat} send={send} ghost={!me.alive} />

@@ -78,7 +78,7 @@ export default function Clue({ view, send }: ScreenProps) {
         </div>
       ) : (
         <p className="text-center text-muted">
-          {me.alive ? `Waiting for ${byId(speakerId)?.name ?? "…"}` : "You are out — watching"}
+          {me.alive ? `Waiting for ${byId(speakerId)?.name ?? "…"}` : "You are out - watching"}
         </p>
       )}
 

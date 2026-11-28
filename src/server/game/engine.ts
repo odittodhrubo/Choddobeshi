@@ -7,7 +7,9 @@ import { isCorrectGuess, normalize } from "./guess";
 import { pickPair } from "../words";
 import { pickQuestion } from "../questions";
 import { generateWordPair, generateQuestionPair } from "../ai";
+import { saveAiWordPair, saveAiQuestionPair } from "../content";
 import { broadcast } from "./view";
+import { scheduleBots } from "./bots";
 import { recordResult, recordPair } from "../supabase";
 
 const REVEAL_SECONDS = 20; // upper bound; ends early once everyone is ready
@@ -36,6 +38,7 @@ function enter(
     room.timer = setTimeout(next, seconds * 1000);
   }
   broadcast(io, room);
+  scheduleBots(io, room); // let any bots take their turn in the new phase
 }
 
 function alivePlayers(room: Room): Player[] {
@@ -60,15 +63,16 @@ export async function startGame(io: Server, room: Room): Promise<string | null> 
         const q = await generateQuestionPair(room.aiRecent);
         if (q) {
           room.aiRecent.push(q.civilian);
+          void saveAiQuestionPair(q);
           assignQuestionRoles(room, q);
         } else {
-          const { pair, index } = pickQuestion(room.usedPairs);
-          room.usedPairs.push(index);
+          const { pair, key } = pickQuestion(room.usedPairs);
+          room.usedPairs.push(key);
           assignQuestionRoles(room, pair);
         }
       } else {
-        const { pair, index } = pickQuestion(room.usedPairs);
-        room.usedPairs.push(index);
+        const { pair, key } = pickQuestion(room.usedPairs);
+        room.usedPairs.push(key);
         assignQuestionRoles(room, pair);
       }
     } else if (custom && room.settings.customWord) {
@@ -77,15 +81,16 @@ export async function startGame(io: Server, room: Room): Promise<string | null> 
       const p = await generateWordPair(room.settings.difficulty, room.aiRecent);
       if (p) {
         room.aiRecent.push(p.civilian);
+        void saveAiWordPair(p);
         assignRoles(room, { ...p, aliases: [] });
       } else {
-        const { pair, index } = pickPair("en-general", room.usedPairs, room.settings.difficulty);
-        room.usedPairs.push(index);
+        const { pair, key: pk } = pickPair("en-general", room.usedPairs, room.settings.difficulty);
+        room.usedPairs.push(pk);
         assignRoles(room, pair);
       }
     } else {
-      const { pair, index, key: k } = pickPair(room.settings.wordPack, room.usedPairs, room.settings.difficulty);
-      room.usedPairs.push(index);
+      const { pair, key: k } = pickPair(room.settings.wordPack, room.usedPairs, room.settings.difficulty);
+      room.usedPairs.push(k);
       key = k;
       assignRoles(room, pair);
     }
@@ -216,7 +221,7 @@ function beginClueTurn(io: Server, room: Room): void {
   const speaker = room.players.find((p) => p.id === speakerId);
   // Skip a disconnected speaker automatically.
   if (speaker && !speaker.connected) {
-    room.clues.push({ playerId: speakerId, round: room.round, text: "—" });
+    room.clues.push({ playerId: speakerId, round: room.round, text: "skipped" });
     room.turnIndex += 1;
     beginClueTurn(io, room);
     return;
@@ -227,7 +232,7 @@ function beginClueTurn(io: Server, room: Room): void {
 function onClueTimeout(io: Server, room: Room): void {
   const speakerId = currentSpeakerId(room);
   if (speakerId) {
-    room.clues.push({ playerId: speakerId, round: room.round, text: "—" });
+    room.clues.push({ playerId: speakerId, round: room.round, text: "skipped" });
   }
   room.turnIndex += 1;
   beginClueTurn(io, room);

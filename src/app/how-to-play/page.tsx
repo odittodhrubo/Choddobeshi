@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const metadata = { title: "How to play — Choddobeshi" };
+export const metadata = { title: "How to play - Choddobeshi" };
 
 export default function HowToPlay() {
   return (
@@ -15,9 +15,9 @@ export default function HowToPlay() {
       <section className="card space-y-2">
         <h2 className="font-semibold">Your secret</h2>
         <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
-          <li>Most players get the <b className="text-ink">same word</b> — the <b className="text-ink">Civilians</b>.</li>
-          <li>One gets a <b className="text-ink">similar</b> word — the <b className="text-brand">Doppelganger</b>, who does not know it!</li>
-          <li>One gets <b className="text-ink">no word</b> — the <b className="text-warn">Chameleon</b>, who knows.</li>
+          <li>Most players get the <b className="text-ink">same word</b> - the <b className="text-ink">Civilians</b>.</li>
+          <li>One gets a <b className="text-ink">similar</b> word - the <b className="text-brand">Doppelganger</b>, who does not know it!</li>
+          <li>One gets <b className="text-ink">no word</b> - the <b className="text-warn">Chameleon</b>, who knows.</li>
         </ul>
       </section>
 
@@ -41,9 +41,9 @@ export default function HowToPlay() {
       <section className="card space-y-2">
         <h2 className="font-semibold">Who wins</h2>
         <ul className="space-y-1 text-sm text-muted">
-          <li>🟢 <b className="text-ink">Civilians:</b> catch every impostor.</li>
-          <li>🎯 <b className="text-ink">A caught impostor:</b> guess the word.</li>
-          <li>🔴 <b className="text-ink">Impostors:</b> survive to equal the Civilians, or last all rounds.</li>
+          <li><b className="text-ink">Civilians:</b> catch every impostor.</li>
+          <li><b className="text-ink">A caught impostor:</b> guess the word.</li>
+          <li><b className="text-ink">Impostors:</b> survive to equal the Civilians, or last all rounds.</li>
         </ul>
       </section>
 

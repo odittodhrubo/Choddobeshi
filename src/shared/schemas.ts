@@ -50,6 +50,7 @@ export const chatSchema = z.object({ text: z.string().trim().min(1).max(200) });
 export const kickSchema = z.object({ target: z.string().min(1).max(64) });
 export const reactSchema = z.object({ emoji: z.enum(["🤔", "😂", "🚩", "👀", "🔥", "❤️"]) });
 export const targetSchema = z.object({ target: z.string().min(1).max(64) });
+export const botAddSchema = z.object({ skill: z.enum(["easy", "medium", "hard"]) });
 export const reportSchema = z.object({
   target: z.string().min(1).max(64),
   reason: z.enum(["abusive", "cheating", "spam", "other"]),

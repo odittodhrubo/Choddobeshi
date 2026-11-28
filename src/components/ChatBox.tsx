@@ -32,12 +32,12 @@ export default function ChatBox({
       <div className="h-32 overflow-y-auto rounded-xl border border-line bg-panel2/40 p-2 text-sm">
         {chat.length === 0 ? (
           <p className="py-4 text-center text-muted">
-            {ghost ? "Ghost chat — only other eliminated players see this." : "No messages yet."}
+            {ghost ? "Ghost chat - only other eliminated players see this." : "No messages yet."}
           </p>
         ) : (
           chat.map((m, i) => (
             <p key={i} className={m.ghost ? "text-muted italic" : ""}>
-              <span className="font-semibold">{m.from}{m.ghost ? " 👻" : ""}:</span> {m.text}
+              <span className="font-semibold">{m.from}{m.ghost ? " (ghost)" : ""}:</span> {m.text}
             </p>
           ))
         )}

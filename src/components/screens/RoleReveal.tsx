@@ -26,7 +26,6 @@ export default function RoleReveal({ view, send }: ScreenProps) {
         {peeking ? (
           me.isChameleon ? (
             <>
-              <span className="text-5xl">🦎</span>
               <span className="text-2xl font-black text-warn">You are the Chameleon</span>
               <span className="text-sm text-muted">You have no word. Blend in.</span>
             </>
@@ -40,10 +39,10 @@ export default function RoleReveal({ view, send }: ScreenProps) {
           ) : (
             <>
               {me.specialRole === "jester" && (
-                <span className="text-sm font-semibold text-warn">🃏 You are the Jester — get voted out!</span>
+                <span className="text-sm font-semibold text-warn">You are the Jester - get voted out!</span>
               )}
               {me.specialRole === "detective" && (
-                <span className="text-sm font-semibold text-brand">🔍 You are the Detective</span>
+                <span className="text-sm font-semibold text-brand">You are the Detective</span>
               )}
               <span className="text-sm text-muted">Your word is</span>
               <span className="font-display text-4xl font-bold text-brand">{me.word}</span>
@@ -51,7 +50,6 @@ export default function RoleReveal({ view, send }: ScreenProps) {
           )
         ) : (
           <>
-            <span className="text-5xl">🔒</span>
             <span className="text-lg font-semibold">Hold to peek</span>
             <span className="text-sm text-muted">Keep it hidden from others</span>
           </>
@@ -59,7 +57,7 @@ export default function RoleReveal({ view, send }: ScreenProps) {
       </button>
 
       <button className="btn-primary w-full" disabled={iAmReady} onClick={() => send("ready:set")}>
-        {iAmReady ? "✓ Ready — waiting for others" : "I'm ready"}
+        {iAmReady ? "✓ Ready - waiting for others" : "I'm ready"}
       </button>
       <p className="text-sm text-muted">
         {readyCount}/{connected.length} ready · starts when everyone is ready

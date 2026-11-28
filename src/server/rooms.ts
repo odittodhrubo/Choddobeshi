@@ -14,6 +14,7 @@ import {
   reactSchema,
   targetSchema,
   reportSchema,
+  botAddSchema,
 } from "../shared/schemas";
 import { broadcast, viewFor } from "./game/view";
 import { containsProfanity, makeRateLimiter } from "./moderation";
@@ -36,6 +37,7 @@ import {
   playAgain,
   clearTimer,
 } from "./game/engine";
+import { addBot, removeBot } from "./game/bots";
 
 const rooms = new Map<string, Room>();
 const startingCodes = new Set<string>(); // rooms mid-AI-generation, to block double-start
@@ -86,15 +88,17 @@ function newRoom(code: string): Room {
 }
 
 function reassignHostIfNeeded(room: Room): void {
-  if (room.players.some((p) => p.isHost && p.connected)) return;
-  const next = room.players.find((p) => p.connected) ?? room.players[0];
+  if (room.players.some((p) => p.isHost && p.connected && !p.isBot)) return;
+  // Never hand the host role to a bot: pick a connected human, else any human.
+  const humans = room.players.filter((p) => !p.isBot);
+  const next = humans.find((p) => p.connected) ?? humans[0];
   room.players.forEach((p) => (p.isHost = p === next));
 }
 
 function scheduleCleanup(io: Server, room: Room): void {
   setTimeout(() => {
     const r = rooms.get(room.code);
-    if (r && r.players.every((p) => !p.connected)) {
+    if (r && r.players.filter((p) => !p.isBot).every((p) => !p.connected)) {
       clearTimer(r);
       rooms.delete(room.code);
       deleteRoom(room.code);
@@ -271,6 +275,27 @@ export function registerHandlers(io: Server, socket: Socket): void {
           if (msg) err(msg);
         })
         .finally(() => startingCodes.delete(room.code));
+    }),
+  );
+
+  socket.on("bot:add", (payload) =>
+    withRoom(true, (room) => {
+      const parsed = botAddSchema.safeParse(payload);
+      if (!parsed.success) return "Invalid skill";
+      const msg = addBot(room, parsed.data.skill);
+      if (msg) return msg;
+      broadcast(io, room);
+    }),
+  );
+
+  socket.on("bot:remove", (payload) =>
+    withRoom(true, (room) => {
+      const parsed = targetSchema.safeParse(payload);
+      if (!parsed.success) return "Invalid target";
+      const msg = removeBot(room, parsed.data.target);
+      if (msg) return msg;
+      reassignHostIfNeeded(room);
+      broadcast(io, room);
     }),
   );
 
@@ -458,6 +483,7 @@ export function registerHandlers(io: Server, socket: Socket): void {
     }
     reassignHostIfNeeded(room);
     broadcast(io, room);
-    if (room.players.every((p) => !p.connected)) scheduleCleanup(io, room);
+    // Bots don't keep a room alive: clean up once every human has left.
+    if (room.players.filter((p) => !p.isBot).every((p) => !p.connected)) scheduleCleanup(io, room);
   });
 }
