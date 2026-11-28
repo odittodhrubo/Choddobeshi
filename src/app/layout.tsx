@@ -20,7 +20,13 @@ export const metadata: Metadata = {
   description:
     "Civilians, a Doppelganger and a Chameleon. Give clues, vote, and catch the impostors. Play online with friends.",
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   appleWebApp: { capable: true, title: "Choddobeshi", statusBarStyle: "black-translucent" },
 };
 

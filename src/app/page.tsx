@@ -85,9 +85,11 @@ export default function Home() {
 
   return (
     <main className="flex flex-1 flex-col justify-center gap-6">
-      <header className="text-center">
-        <h1 className="font-display text-5xl font-bold tracking-tight">Choddobeshi</h1>
-        <p className="mt-2 text-muted">
+      <header className="flex flex-col items-center text-center">
+        <h1 className="sr-only">Choddobeshi</h1>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.svg" alt="Choddobeshi" width={208} height={208} className="h-52 w-52" />
+        <p className="mt-1 text-muted">
           Spot the <span className="text-brand">Doppelganger</span> and the{" "}
           <span className="text-warn">Chameleon</span>.
         </p>
