@@ -3,6 +3,7 @@ import { Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
 import Backdrop from "@/components/Backdrop";
 import MuteToggle from "@/components/MuteToggle";
+import ServiceWorker from "@/components/ServiceWorker";
 
 const fredoka = Fredoka({
   subsets: ["latin"],
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Backdrop />
         <MuteToggle />
+        <ServiceWorker />
         <div className="mx-auto flex min-h-screen w-full max-w-md flex-col px-4 py-6">
           {children}
         </div>

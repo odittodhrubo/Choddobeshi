@@ -24,9 +24,19 @@ export default function Home() {
 
   useEffect(() => {
     setNameState(getName());
-    if (new URLSearchParams(location.search).get("kicked") === "1") {
+    const params = new URLSearchParams(location.search);
+    if (params.get("kicked") === "1") {
       setError("You were removed from the room.");
       history.replaceState(null, "", "/");
+    }
+    // Arrived from a shared link or QR scan: prefill the room code. If a name is
+    // already saved, go straight in; otherwise they enter a name and tap Join.
+    const join = params.get("join");
+    if (join) {
+      const c = join.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4);
+      setCode(c);
+      history.replaceState(null, "", "/");
+      if (c.length === 4 && getName()) router.replace(`/room/${c}`);
     }
     // Guest session + token, then load profile/stats (all optional).
     void (async () => {
