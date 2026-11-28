@@ -41,7 +41,9 @@ export default function RoomPage({ params }: { params: Promise<{ code: string }>
   useEffect(() => {
     const name = getName();
     if (!name) {
-      router.replace("/");
+      // No name yet (e.g. opened via a shared link or QR): send them home to
+      // enter a name, but keep the room code so they land back here.
+      router.replace(`/?join=${code.toUpperCase()}`);
       return;
     }
     const playerId = getPlayerId();
