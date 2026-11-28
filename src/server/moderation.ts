@@ -1,5 +1,5 @@
 // Lightweight moderation: profanity check + per-socket rate limiting.
-// Not exhaustive — a deterrent for casual abuse, not a guarantee.
+// Not exhaustive - a deterrent for casual abuse, not a guarantee.
 
 const BANNED = [
   "fuck", "shit", "bitch", "cunt", "asshole", "bastard", "dick", "pussy",

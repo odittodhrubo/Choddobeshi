@@ -23,6 +23,8 @@ export function viewFor(room: Room, playerId: string): PlayerView {
     muted: room.muted.includes(p.id) || undefined,
     frame: p.frame,
     color: p.color,
+    isBot: p.isBot,
+    skill: p.skill,
   }));
 
   // Jester and Detective are told their role. Impostor roles never are:

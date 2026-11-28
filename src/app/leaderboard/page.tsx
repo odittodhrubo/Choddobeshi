@@ -67,14 +67,14 @@ export default function LeaderboardPage() {
         <p className="text-center text-muted">Loading…</p>
       ) : rows.length === 0 ? (
         <p className="text-center text-muted">
-          {tab === "friends" ? "Add friends to compare scores." : "No scores yet — play a game!"}
+          {tab === "friends" ? "Add friends to compare scores." : "No scores yet - play a game!"}
         </p>
       ) : (
         <section className="flex flex-col gap-2">
           {rows.map((r, i) => (
             <div key={r.user_id} className="flex items-center gap-3 rounded-xl border border-line bg-panel2/50 px-3 py-2">
               <span className="w-7 text-center font-display font-bold">
-                {["🥇", "🥈", "🥉"][i] ?? i + 1}
+                {i + 1}
               </span>
               <Avatar name={r.username ?? "??"} seed={r.user_id} />
               <span className="flex-1 truncate font-medium">{r.username ?? "Guest"}</span>

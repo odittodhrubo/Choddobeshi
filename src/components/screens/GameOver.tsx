@@ -28,12 +28,12 @@ export default function GameOver({ view, send }: ScreenProps) {
 
   const title =
     w?.team === "civilians"
-      ? "🟢 Civilians win!"
+      ? "Civilians win!"
       : w?.team === "guesser"
-        ? "🎯 Correct guess — impostor wins!"
+        ? "Correct guess - impostor wins!"
         : w?.team === "jester"
-          ? `🃏 ${byId(w.playerIds[0])?.name ?? "The Jester"} wins — they got voted out!`
-          : "🔴 Impostors win!";
+          ? `${byId(w.playerIds[0])?.name ?? "The Jester"} wins - they got voted out!`
+          : "Impostors win!";
   const tone =
     w?.team === "civilians" ? "good" : w?.team === "guesser" || w?.team === "jester" ? "warn" : "bad";
 
@@ -43,7 +43,7 @@ export default function GameOver({ view, send }: ScreenProps) {
   return (
     <main className="flex flex-1 flex-col gap-5">
       <Banner tone={tone}>{title}</Banner>
-      {won && <p className="text-center font-semibold text-good">You won! 🎉</p>}
+      {won && <p className="text-center font-semibold text-good">You won!</p>}
 
       {isQuestions ? (
         <div className="card space-y-2 text-center">
@@ -101,7 +101,7 @@ export default function GameOver({ view, send }: ScreenProps) {
         {tab === "scores" &&
           ranked.map((r, i) => (
             <div key={r.p.id} className="flex items-center gap-3 rounded-xl border border-line bg-panel2/50 px-3 py-2">
-              <span className="w-6 text-center">{["🥇", "🥈", "🥉"][i] ?? `${i + 1}.`}</span>
+              <span className="w-6 text-center">{`${i + 1}.`}</span>
               <Avatar name={r.p.name} seed={r.p.id} />
               <span className="flex-1 truncate font-medium">{r.p.name}</span>
               <span className="font-display font-bold text-brand">{r.score}</span>
@@ -129,7 +129,7 @@ export default function GameOver({ view, send }: ScreenProps) {
                   {room.players.map((p) => (
                     <div key={p.id} className="flex gap-2 text-sm">
                       <span className="w-24 shrink-0 truncate text-muted">{p.name}</span>
-                      <span className="font-medium">{r[p.id] ?? "—"}</span>
+                      <span className="font-medium">{r[p.id] ?? "-"}</span>
                     </div>
                   ))}
                 </div>
@@ -158,7 +158,7 @@ export default function GameOver({ view, send }: ScreenProps) {
       </section>
 
       <button className="btn-ghost" onClick={share} disabled={sharing}>
-        {sharing ? "Preparing…" : "📸 Share result"}
+        {sharing ? "Preparing…" : "Share result"}
       </button>
 
       {me.isHost ? (

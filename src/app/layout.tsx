@@ -16,7 +16,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Choddobeshi — social deduction word game",
+  title: "Choddobeshi - social deduction word game",
   description:
     "Civilians, a Doppelganger and a Chameleon. Give clues, vote, and catch the impostors. Play online with friends.",
   manifest: "/manifest.webmanifest",

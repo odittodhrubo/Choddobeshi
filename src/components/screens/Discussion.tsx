@@ -44,7 +44,7 @@ export default function Discussion({ view, send, chat }: ChatScreenProps) {
                       <div key={p.id} className="flex items-center gap-3 rounded-xl border border-line bg-panel2/50 px-3 py-1.5">
                         <Avatar name={p.name} seed={p.id} />
                         <span className="w-20 shrink-0 truncate text-sm text-muted">{p.name}</span>
-                        <span className="flex-1 truncate font-semibold">{r[p.id] ?? "—"}</span>
+                        <span className="flex-1 truncate font-semibold">{r[p.id] ?? "-"}</span>
                       </div>
                     ))}
                 </div>

@@ -10,6 +10,7 @@ import { pickPair, setExcludedPairs, pairKey } from "../words";
 import { pickQuestion } from "../questions";
 import { getPack, getPacks, getQuestions, contentSource } from "../content";
 import { validateClue } from "../game/engine";
+import { addBot, removeBot } from "../game/bots";
 
 function mkPlayer(id: string, role: Player["role"], alive = true): Player {
   return {
@@ -306,5 +307,47 @@ describe("content store (built-in fallback)", () => {
     }
     expect(keys.size).toBe(n);
     expect(() => pickQuestion(used)).not.toThrow(); // exhausted -> reuses
+  });
+});
+
+describe("bots (lobby)", () => {
+  function lobby(): Room {
+    const r = mkRoom([mkPlayer("host", "civilian")]);
+    r.phase = "LOBBY";
+    return r;
+  }
+
+  it("adds bots with unique names and the chosen skill", () => {
+    const r = lobby();
+    expect(addBot(r, "easy")).toBeNull();
+    expect(addBot(r, "hard")).toBeNull();
+    const bots = r.players.filter((p) => p.isBot);
+    expect(bots.map((b) => b.skill)).toEqual(["easy", "hard"]);
+    expect(new Set(bots.map((b) => b.name)).size).toBe(2);
+    expect(bots.every((b) => b.connected && b.socketId === null && !b.isHost)).toBe(true);
+  });
+
+  it("caps the room at 12 players", () => {
+    const r = lobby();
+    for (let i = 0; i < 11; i++) expect(addBot(r, "medium")).toBeNull();
+    expect(r.players.length).toBe(12);
+    expect(addBot(r, "medium")).toBe("Room is full");
+  });
+
+  it("only adds and removes bots in the lobby", () => {
+    const r = lobby();
+    addBot(r, "medium");
+    const id = r.players.find((p) => p.isBot)!.id;
+    r.phase = "CLUES";
+    expect(addBot(r, "medium")).toBe("Add bots in the lobby");
+    expect(removeBot(r, id)).toBe("Remove bots in the lobby");
+    r.phase = "LOBBY";
+    expect(removeBot(r, id)).toBeNull();
+    expect(r.players.some((p) => p.isBot)).toBe(false);
+  });
+
+  it("will not remove a human as a bot", () => {
+    const r = lobby();
+    expect(removeBot(r, "host")).toBe("Not a bot");
   });
 });

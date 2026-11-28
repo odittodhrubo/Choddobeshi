@@ -163,6 +163,7 @@ export function PlayerRow({
           </span>
           {p.id === meId && <span className="chip bg-brand/20 text-brand">you</span>}
           {p.isHost && <span className="chip bg-warn/20 text-warn">host</span>}
+          {p.isBot && <span className="chip bg-brand/20 text-brand">bot · {p.skill}</span>}
           {p.muted && <span className="chip bg-bad/20 text-bad">muted</span>}
           {!p.connected && <span className="chip bg-line text-muted">offline</span>}
         </div>
@@ -221,7 +222,7 @@ export function DetectivePanel({ view, send }: { view: PlayerView; send: Send })
 
   return (
     <div className="rounded-xl border border-brand/40 bg-brand/10 p-3">
-      <p className="font-display font-semibold text-brand">🔍 Detective</p>
+      <p className="font-display font-semibold text-brand">Detective</p>
       {me.peek ? (
         <p className="mt-1 text-sm">
           {peekedName} has{" "}
@@ -283,7 +284,7 @@ export function MeetingButton({ used, send }: { used: boolean; send: Send }) {
       onClick={() => send("meeting:call")}
       className="btn-danger w-full disabled:opacity-40"
     >
-      {used ? "Meeting used" : "🚨 Call emergency meeting"}
+      {used ? "Meeting used" : "Call emergency meeting"}
     </button>
   );
 }
@@ -311,8 +312,8 @@ export function WordBadge({
           }`}
         >
           {specialRole === "jester"
-            ? "🃏 You are the Jester — get voted out to win!"
-            : "🔍 You are the Detective — you play for the Civilians."}
+            ? "You are the Jester - get voted out to win!"
+            : "You are the Detective - you play for the Civilians."}
         </div>
       )}
       <button
@@ -323,7 +324,7 @@ export function WordBadge({
           {isChameleon ? "You are the" : "Your word"}
         </span>
         <span className={`text-lg font-bold ${isChameleon ? "text-warn" : "text-brand"}`}>
-          {hidden ? "••••••" : isChameleon ? "Chameleon 🦎" : word}
+          {hidden ? "••••••" : isChameleon ? "Chameleon" : word}
         </span>
       </button>
     </div>

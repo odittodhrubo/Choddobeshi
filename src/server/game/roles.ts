@@ -28,7 +28,7 @@ export function questionImposters(n: number): number {
 }
 
 /** Questions mode: imposters get the imposter question, civilians the civilian one.
- *  Nobody is told their role — the imposter must notice their question is odd. */
+ *  Nobody is told their role - the imposter must notice their question is odd. */
 export function assignQuestionRoles(
   room: Room,
   pair: { civilian: string; imposter: string },

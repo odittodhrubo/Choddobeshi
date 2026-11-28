@@ -31,7 +31,7 @@ export function makeRecapImage(view: PlayerView): Promise<Blob | null> {
   // Title
   ctx.fillStyle = "#8b95b5";
   ctx.font = "600 42px system-ui, sans-serif";
-  ctx.fillText("🎭  CHODDOBESHI", center, 150);
+  ctx.fillText("CHODDOBESHI", center, 150);
 
   // Result
   const w = room.winner;
@@ -64,9 +64,9 @@ export function makeRecapImage(view: PlayerView): Promise<Blob | null> {
 
   ctx.font = "700 46px system-ui, sans-serif";
   ctx.fillStyle = "#7c6cff";
-  wrapText(ctx, room.civilianWord ?? "—", center, 600, S - 320, 52);
+  wrapText(ctx, room.civilianWord ?? "-", center, 600, S - 320, 52);
   ctx.fillStyle = "#ffcf5c";
-  wrapText(ctx, room.doppelgangerWord ?? "—", center, 662, S - 320, 52);
+  wrapText(ctx, room.doppelgangerWord ?? "-", center, 662, S - 320, 52);
 
   // Meta
   ctx.fillStyle = "#8b95b5";
@@ -92,7 +92,7 @@ export async function shareRecap(blob: Blob): Promise<void> {
       await navigator.share({ files: [file], title: "Choddobeshi" });
       return;
     } catch {
-      // user cancelled or share failed — fall through to download
+      // user cancelled or share failed - fall through to download
     }
   }
   const url = URL.createObjectURL(blob);

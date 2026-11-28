@@ -1,4 +1,4 @@
-/** Drifting background motifs — speech bubbles, eyes, masks, question marks.
+/** Drifting background motifs - speech bubbles, eyes, masks, question marks.
  *  Purely decorative, pointer-events none, paused under reduced motion. */
 const MOTIFS = [
   { icon: "speech", x: "8%", y: "14%", size: 54, hue: "#7c6cff", rot: -8, dur: 13, delay: 0 },

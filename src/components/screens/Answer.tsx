@@ -52,7 +52,7 @@ export default function Answer({ view, send }: ScreenProps) {
         </div>
       ) : (
         <p className="text-center font-semibold text-good">
-          {me.alive ? "✓ Answer locked in" : "👻 Watching"}
+          {me.alive ? "✓ Answer locked in" : "Watching"}
         </p>
       )}
 
@@ -69,7 +69,7 @@ export default function Answer({ view, send }: ScreenProps) {
                 .map((p) => (
                   <div key={p.id} className="flex items-center gap-2 text-sm">
                     <span className="w-24 shrink-0 truncate text-muted">{byId(p.id)?.name}</span>
-                    <span className="font-medium">{r[p.id] ?? "—"}</span>
+                    <span className="font-medium">{r[p.id] ?? "-"}</span>
                   </div>
                 ))}
             </div>

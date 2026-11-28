@@ -22,7 +22,7 @@ body {
   background-attachment: fixed;
 }
 
-/* Themed browser surfaces — selection, caret, scrollbar, focus. */
+/* Themed browser surfaces - selection, caret, scrollbar, focus. */
 ::selection {
   background: rgba(124, 108, 255, 0.4);
   color: #fff;

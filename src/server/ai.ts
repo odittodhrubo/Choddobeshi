@@ -1,6 +1,6 @@
 // AI word/question generation via the Gemini REST API. Server-only.
 // Every function returns null on any failure so the caller can fall back to
-// the built-in packs — a game must never break because the AI was unavailable.
+// the built-in packs - a game must never break because the AI was unavailable.
 
 import { containsProfanity } from "./moderation";
 
@@ -49,7 +49,7 @@ async function generate<T>(prompt: string, schema: Schema): Promise<T | null> {
       return parsed;
     } catch {
       clearTimeout(timeout);
-      // network/abort/parse error — try the next model
+      // network/abort/parse error - try the next model
     }
   }
   return null;
@@ -106,4 +106,58 @@ export async function generateQuestionPair(
   if (!q || !q.civilian?.trim() || !q.imposter?.trim()) return null;
   if (containsProfanity(q.civilian) || containsProfanity(q.imposter)) return null;
   return { civilian: q.civilian.trim(), imposter: q.imposter.trim() };
+}
+
+// ---- Bot play -------------------------------------------------------------
+// One short word/phrase for a bot to play. Null on any failure; the caller
+// falls back to an offline pick so solo games work without an API key.
+
+import type { BotSkill } from "../shared/types";
+
+const skillHint: Record<BotSkill, string> = {
+  easy: "Make it an obvious, on-the-nose association a beginner would give.",
+  medium: "Make it a fair, natural association.",
+  hard: "Make it subtle and clever, so it is hard to tell apart from the real word.",
+};
+
+/** A single-word clue for a bot. `word` null means a chameleon guessing the theme. */
+export async function botClue(
+  word: string | null,
+  clues: string[],
+  skill: BotSkill,
+): Promise<string | null> {
+  const avoid = clues.length ? ` Do not reuse: ${clues.slice(-20).join(", ")}.` : "";
+  const prompt = word
+    ? `Word-association party game. My secret word is "${word}". ` +
+      `Give ONE related single word as my clue - not "${word}" itself.${avoid} ${skillHint[skill]}`
+    : `Word-association party game. I do not know the secret word. ` +
+      `Clues given so far: ${clues.join(", ") || "none yet"}. ` +
+      `Guess the theme and give ONE single word that blends in.${avoid}`;
+  const r = await generate<{ clue: string }>(prompt, {
+    type: "object",
+    properties: { clue: { type: "string" } },
+    required: ["clue"],
+  });
+  const clue = r?.clue?.trim().split(/\s+/)[0];
+  if (!clue || containsProfanity(clue)) return null;
+  return clue;
+}
+
+/** A short answer for a bot in questions mode. */
+export async function botAnswer(
+  question: string,
+  used: string[],
+  skill: BotSkill,
+): Promise<string | null> {
+  const avoid = used.length ? ` Not one of: ${used.slice(-20).join(", ")}.` : "";
+  const prompt =
+    `Party game. Answer this prompt in 1 to 3 words with a common answer: "${question}".${avoid} ${skillHint[skill]}`;
+  const r = await generate<{ answer: string }>(prompt, {
+    type: "object",
+    properties: { answer: { type: "string" } },
+    required: ["answer"],
+  });
+  const answer = r?.answer?.trim();
+  if (!answer || containsProfanity(answer)) return null;
+  return answer.split(/\s+/).slice(0, 3).join(" ");
 }

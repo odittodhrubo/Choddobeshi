@@ -9,6 +9,7 @@ import { pickQuestion } from "../questions";
 import { generateWordPair, generateQuestionPair } from "../ai";
 import { saveAiWordPair, saveAiQuestionPair } from "../content";
 import { broadcast } from "./view";
+import { scheduleBots } from "./bots";
 import { recordResult, recordPair } from "../supabase";
 
 const REVEAL_SECONDS = 20; // upper bound; ends early once everyone is ready
@@ -37,6 +38,7 @@ function enter(
     room.timer = setTimeout(next, seconds * 1000);
   }
   broadcast(io, room);
+  scheduleBots(io, room); // let any bots take their turn in the new phase
 }
 
 function alivePlayers(room: Room): Player[] {
@@ -219,7 +221,7 @@ function beginClueTurn(io: Server, room: Room): void {
   const speaker = room.players.find((p) => p.id === speakerId);
   // Skip a disconnected speaker automatically.
   if (speaker && !speaker.connected) {
-    room.clues.push({ playerId: speakerId, round: room.round, text: "—" });
+    room.clues.push({ playerId: speakerId, round: room.round, text: "skipped" });
     room.turnIndex += 1;
     beginClueTurn(io, room);
     return;
@@ -230,7 +232,7 @@ function beginClueTurn(io: Server, room: Room): void {
 function onClueTimeout(io: Server, room: Room): void {
   const speakerId = currentSpeakerId(room);
   if (speakerId) {
-    room.clues.push({ playerId: speakerId, round: room.round, text: "—" });
+    room.clues.push({ playerId: speakerId, round: room.round, text: "skipped" });
   }
   room.turnIndex += 1;
   beginClueTurn(io, room);
